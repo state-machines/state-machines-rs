@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.36.0](https://github.com/state-machines/state-machines-rs/compare/state-machines-macro-v0.35.1...state-machines-macro-v0.36.0) (2026-12-09)
+
+
+### ⚠ BREAKING CHANGES
+
+* **macro:** the expansion calls `__sm_dynamic!` and `__sm_require_dynamic!`, which only state-machines 0.36.2+ exports, so the macro moves to its own minor. Its `dynamic` feature has no effect and is kept so facades that still forward it resolve.
+
+### Bug Fixes
+
+* **macro:** decide dynamic codegen by the linked facade, not the macro's build ([fc1ed35](https://github.com/state-machines/state-machines-rs/commit/fc1ed3593b1437fef01af8252d610c0d892db53a))
+
 ## [0.35.1](https://github.com/state-machines/state-machines-rs/compare/state-machines-macro-v0.35.0...state-machines-macro-v0.35.1) (2026-11-23)
 
 

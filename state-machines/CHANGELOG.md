@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.36.2](https://github.com/state-machines/state-machines-rs/compare/state-machines-v0.36.1...state-machines-v0.36.2) (2026-12-09)
+
+
+### Bug Fixes
+
+* gate dynamic codegen on the facade's features ([1e436d4](https://github.com/state-machines/state-machines-rs/commit/1e436d4ca6b49e48b169eb5338ce553776496ebc))
+* stop forwarding dynamic to the macro ([862e4e2](https://github.com/state-machines/state-machines-rs/commit/862e4e2bee3de318cb731c8e347d6c6f748de66c))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * state-machines-macro bumped from 0.35.1 to 0.36.0
+
 ## [0.36.1](https://github.com/state-machines/state-machines-rs/compare/state-machines-v0.36.0...state-machines-v0.36.1) (2026-11-23)
 
 
