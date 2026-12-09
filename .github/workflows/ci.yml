@@ -42,6 +42,7 @@ jobs:
           cargo fmt --all -- --check
           cargo fmt --manifest-path examples/Cargo.toml --all -- --check
           cargo fmt --manifest-path tests/feature_split/Cargo.toml --all -- --check
+          cargo fmt --manifest-path tests/dynamic_split/Cargo.toml --all -- --check
 
   clippy:
     name: Clippy
@@ -56,6 +57,7 @@ jobs:
           cargo clippy --workspace --all-targets --features state-machines/runtime,state-machines/serde,state-machines/async,state-machines/dynamic,state-machines/std -- -D warnings
           cargo clippy --manifest-path examples/Cargo.toml --workspace --all-targets --all-features -- -D warnings
           cargo clippy --manifest-path tests/feature_split/Cargo.toml --all-targets -- -D warnings
+          cargo clippy --manifest-path tests/dynamic_split/Cargo.toml --all-targets -- -D warnings
       # Users who enable pedantic/nursery must not inherit warnings from macro
       # output. Only diagnostics raised inside state_machine! expansions fail;
       # the hand-written tests themselves are not held to pedantic.
@@ -95,6 +97,8 @@ jobs:
       # Built alone: a workspace build unifies features and hides the split
       - name: Build feature-split fixture (host inspect, target without)
         run: cargo build --manifest-path tests/feature_split/Cargo.toml
+      - name: Run dynamic-split fixture (host dynamic, target without alloc)
+        run: cargo run --manifest-path tests/dynamic_split/Cargo.toml
       - name: Build embedded example without std
         run: cargo build --manifest-path examples/Cargo.toml -p no_std_flight
 

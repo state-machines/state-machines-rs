@@ -95,14 +95,10 @@ impl StateMachine {
         Ok(())
     }
 
-    /// `runtime:` rules need dynamic mode, declared scopes, and deferrals
-    /// naming declared external events.
+    /// `runtime:` rules need declared scopes and deferrals naming declared
+    /// external events. That they also need dynamic mode is checked against
+    /// the facade the caller links (`StateMachine::dynamic_requirements`).
     fn validate_runtime_lifecycle(&self) -> Result<()> {
-        err_if(
-            !(self.runtime_lifecycle.is_empty() || self.dynamic_mode || cfg!(feature = "dynamic")),
-            self.name.span(),
-            "runtime lifecycle declarations require dynamic mode",
-        )?;
         let mut scopes = HashSet::new();
         let external_events: HashSet<_> = self
             .events
@@ -138,13 +134,9 @@ impl StateMachine {
         Ok(())
     }
 
-    /// `snapshot` and `async` each depend on a mode or feature being on.
+    /// `async: true` needs the `async` feature. (`snapshot: true` needs dynamic
+    /// mode, checked against the linked facade like `runtime:` rules.)
     fn validate_modes(&self) -> Result<()> {
-        err_if(
-            self.snapshot && !(self.dynamic_mode || cfg!(feature = "dynamic")),
-            self.name.span(),
-            "`snapshot: true` requires dynamic mode",
-        )?;
         err_if(
             self.async_mode && !cfg!(feature = "async"),
             self.name.span(),

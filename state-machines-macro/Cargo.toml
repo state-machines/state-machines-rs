@@ -25,6 +25,10 @@ syn = { version = "3", features = ["full"] }
 [features]
 default = []
 async = []
+# No effect since 0.36: whether a machine gets its dynamic wrapper follows the
+# `dynamic` feature of the `state-machines` the caller links
+# (`__sm_dynamic!`), never the macro's own build. Kept so facades that still
+# forward it resolve.
 dynamic = []
 
 [lints]
