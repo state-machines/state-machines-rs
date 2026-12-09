@@ -101,6 +101,63 @@ macro_rules! __sm_if_inspect {
     ($($item:tt)*) => {};
 }
 
+/// Emit a machine's dynamic-dispatch code by what the facade a caller links
+/// provides, for the same reason as `__sm_if_inspect`: the macro's own
+/// features are unified across every crate of the build.
+///
+/// - `declared { .. }`: the machine says `dynamic: true`. Kept whenever this
+///   crate has `alloc`, which the generated code needs; without it the
+///   caller gets a `compile_error!` naming the feature.
+/// - `implied { .. }`: the machine does not say it. Kept only when this
+///   crate's `dynamic` feature is on.
+#[doc(hidden)]
+#[cfg(feature = "dynamic")]
+#[macro_export]
+macro_rules! __sm_dynamic {
+    (declared { $($item:tt)* }) => { $($item)* };
+    (implied { $($item:tt)* }) => { $($item)* };
+}
+
+#[doc(hidden)]
+#[cfg(all(feature = "alloc", not(feature = "dynamic")))]
+#[macro_export]
+macro_rules! __sm_dynamic {
+    (declared { $($item:tt)* }) => { $($item)* };
+    (implied { $($item:tt)* }) => {};
+}
+
+#[doc(hidden)]
+#[cfg(not(feature = "alloc"))]
+#[macro_export]
+macro_rules! __sm_dynamic {
+    (declared { $($item:tt)* }) => {
+        compile_error!(
+            "`dynamic: true` requires the state-machines `alloc` feature (or `dynamic`)"
+        );
+    };
+    (implied { $($item:tt)* }) => {};
+}
+
+/// A declaration that only means something in dynamic mode (`runtime:`
+/// rules, `snapshot: true`) on a machine that does not say `dynamic: true`:
+/// fine when this crate's `dynamic` feature is on, a `compile_error!`
+/// otherwise.
+#[doc(hidden)]
+#[cfg(feature = "dynamic")]
+#[macro_export]
+macro_rules! __sm_require_dynamic {
+    ($($message:tt)*) => {};
+}
+
+#[doc(hidden)]
+#[cfg(not(feature = "dynamic"))]
+#[macro_export]
+macro_rules! __sm_require_dynamic {
+    ($($message:tt)*) => {
+        compile_error!($($message)*);
+    };
+}
+
 pub mod core {
     pub use state_machines_core::*;
 }
